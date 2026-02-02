@@ -1,0 +1,1248 @@
+/* ==========================================================================
+   ILAKECH - RESPONSIVE SYSTEM
+   Premium Sanctuary Landing - Consistent Visual Hierarchy Across All Devices
+   
+   Breakpoints:
+   - ≥1440px: Desktop Grande (Monitor 24"+)
+   - 1024-1439px: Desktop Estándar (Laptop)
+   - 768-1023px: Tablet
+   - ≤767px: Mobile
+   ========================================================================== */
+
+/* ==========================================================================
+   1. FLUID TYPOGRAPHY SYSTEM
+   ========================================================================== */
+
+:root {
+    /* Fluid Typography - Controlled with clamp() */
+    --fluid-h1: clamp(2rem, 4vw + 1rem, 4.5rem);
+    --fluid-h2: clamp(1.75rem, 3vw + 0.5rem, 3.5rem);
+    --fluid-h3: clamp(1.25rem, 2vw + 0.5rem, 2rem);
+    --fluid-body: clamp(0.938rem, 0.5vw + 0.85rem, 1.125rem);
+    --fluid-small: clamp(0.813rem, 0.3vw + 0.75rem, 0.938rem);
+
+    /* Max-width for readable text blocks */
+    --text-max-width: 65ch;
+    --text-max-width-narrow: 50ch;
+}
+
+/* Apply fluid typography */
+h1,
+.h1-fluid {
+    font-size: var(--fluid-h1);
+    max-width: 20ch;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+h2,
+.h2-fluid {
+    font-size: var(--fluid-h2);
+}
+
+h3,
+.h3-fluid {
+    font-size: var(--fluid-h3);
+}
+
+body,
+p,
+.body-fluid {
+    font-size: var(--fluid-body);
+}
+
+/* Controlled paragraph widths */
+.container p,
+.manifesto-content p,
+.plan-content p,
+.timeline-text p {
+    max-width: var(--text-max-width);
+}
+
+/* ==========================================================================
+   2. BASE RESPONSIVE CONTAINERS
+   ========================================================================== */
+
+.container {
+    width: 100%;
+    max-width: var(--container-width, 1200px);
+    margin: 0 auto;
+    padding: 0 clamp(1rem, 3vw, 2rem);
+}
+
+/* Section padding fluid */
+.section-padding {
+    padding-top: clamp(4rem, 8vw, 8rem);
+    padding-bottom: clamp(4rem, 8vw, 8rem);
+}
+
+/* ==========================================================================
+   3. DESKTOP GRANDE (≥1440px) - Monitor 24"+
+   Maximum breathing room, expansive compositions
+   ========================================================================== */
+
+@media (min-width: 1440px) {
+
+    /* Expanded containers */
+    .container {
+        max-width: 1400px;
+        padding: 0 3rem;
+    }
+
+    /* Hero Section - More vertical breathing room */
+    #hero .container {
+        max-width: 900px;
+    }
+
+    #hero h1 {
+        font-size: 4rem;
+        letter-spacing: 0.02em;
+    }
+
+    #hero p {
+        font-size: 1.3rem;
+        max-width: 600px;
+    }
+
+    /* Manifesto - Generous spacing */
+    #manifesto .manifesto-content {
+        max-width: 750px;
+    }
+
+    #manifesto h2 {
+        font-size: 2.5rem;
+        margin-bottom: 2.5rem;
+    }
+
+    #manifesto .manifesto-content p {
+        font-size: 1.1rem;
+        line-height: 1.7;
+        margin-bottom: 1.5rem;
+    }
+
+    .manifesto-img {
+        width: 85%;
+        height: 80%;
+        opacity: 0.35;
+    }
+
+    /* Location Section - Balanced pillars */
+    #location h2 {
+        font-size: 2.8rem;
+    }
+
+    .parchment-img {
+        width: 75vw;
+        max-width: 950px;
+    }
+
+    .pillar-box {
+        max-width: 280px;
+        padding: 1.25rem;
+    }
+
+    .pillar-box h4 {
+        font-size: 1.15rem;
+    }
+
+    .pillar-box p {
+        font-size: 0.95rem;
+    }
+
+    /* Pillar positions - Desktop Grande */
+    .pillar-1 {
+        top: 40%;
+        left: 20%;
+        transform: translateX(-100%) translateZ(100px);
+    }
+
+    .pillar-1:hover {
+        transform: translateX(-100%) translateZ(120px) scale(1.06);
+    }
+
+    .pillar-2 {
+        top: 10%;
+        right: 17%;
+        transform: translateX(100%) translateZ(100px);
+    }
+
+    .pillar-2:hover {
+        transform: translateX(100%) translateZ(120px) scale(1.06);
+    }
+
+    .pillar-3 {
+        bottom: -8%;
+        transform: translateX(-50%) translateZ(100px);
+    }
+
+    .pillar-3:hover {
+        transform: translateX(-50%) translateZ(120px) scale(1.06);
+    }
+
+    /* Master Plan - Luxurious grid */
+    .master-grid {
+        grid-template-columns: 1.8fr 1fr !important;
+        gap: 5rem !important;
+        align-items: center;
+    }
+
+    .plan-content {
+        padding-left: 4rem;
+    }
+
+    .plan-content h2 {
+        font-size: 3.8rem;
+    }
+
+    .plan-content h2 span {
+        font-size: 2.8rem;
+    }
+
+    .master-visual-img {
+        transform: scale(1.1);
+    }
+
+    .badge-hectares {
+        width: 180px !important;
+        height: 180px !important;
+    }
+
+    .badge-hectares span:first-child {
+        font-size: 4rem !important;
+    }
+
+    /* Timeline - Spacious layout */
+    .timeline-container {
+        max-width: 1100px;
+        height: 950px;
+    }
+
+    .timeline-block {
+        width: 400px;
+    }
+
+    .timeline-text h3 {
+        font-size: 1.4rem;
+    }
+
+    .timeline-text p {
+        font-size: 1rem;
+        max-width: 350px;
+    }
+
+    /* Participation Cards - Larger presence */
+    .card-scene {
+        height: 450px;
+    }
+
+    .face-front .card-icon {
+        width: 160px;
+        height: 160px;
+    }
+
+    /* Team Section */
+    .team-grid {
+        gap: 3rem;
+    }
+
+    #team h2 {
+        font-size: 2.8rem;
+        margin-bottom: 5rem;
+    }
+
+    /* CTA Section */
+    #dossier h2 {
+        font-size: 3.5rem;
+    }
+
+    #dossier p {
+        font-size: 1.3rem;
+    }
+}
+
+/* ==========================================================================
+   4. DESKTOP ESTÁNDAR (1024-1439px) - Laptop
+   Balanced, no text invasion on images
+   ========================================================================== */
+
+@media (min-width: 1024px) and (max-width: 1439px) {
+
+    /* --- STRUCTURE & SPACING --- */
+    .container {
+        max-width: 1000px;
+        /* Reduced specific maxWidth for tighter laptop Layout */
+        padding: 0 2rem;
+    }
+
+    .section-padding {
+        padding-top: 5rem;
+        padding-bottom: 5rem;
+    }
+
+    /* --- TYPOGRAPHY NORMALIZATION --- */
+    /* Hero H1: Dominant but not overwhelming */
+    #hero h1 {
+        font-size: 3rem;
+        max-width: 750px;
+        line-height: 1.1;
+    }
+
+    #hero p {
+        font-size: 1.1rem;
+        max-width: 580px;
+    }
+
+    /* Section H2: Uniform across all sections, smaller than H1 */
+    h2,
+    #manifesto h2,
+    #location h2,
+    .plan-content h2,
+    #progress h2,
+    #participation h2,
+    #team h2,
+    #dossier h2 {
+        font-size: 2.2rem !important;
+        /* Unified Section Title Size */
+        line-height: 1.2;
+        margin-bottom: 2rem;
+    }
+
+    /* Subtitles / H3 */
+    h3,
+    .text-amber {
+        font-size: 1rem;
+        letter-spacing: 0.15em;
+    }
+
+    /* Body Text */
+    p,
+    .text-mist,
+    .manifesto-content p {
+        font-size: 1rem;
+        line-height: 1.6;
+    }
+
+    /* --- SECTION REFINEMENTS --- */
+
+    /* Manifesto */
+    #manifesto .manifesto-content {
+        max-width: 650px;
+        /* Slightly wider for better reading flow */
+    }
+
+    .manifesto-img {
+        width: 80%;
+        height: 70%;
+        opacity: 0.22;
+    }
+
+    /* Location */
+    #location {
+        height: auto;
+        min-height: 90vh;
+        /* Allow it to breathe */
+    }
+
+    .parchment-img {
+        width: 65vw;
+        /* Slightly smaller to prevent edge touching */
+        max-width: 750px;
+    }
+
+    .pillar-box {
+        max-width: 180px;
+        /* Tighter pillars */
+        padding: 1rem;
+    }
+
+    .pillar-box h4 {
+        font-size: 0.9rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .pillar-box p {
+        font-size: 0.8rem;
+        line-height: 1.4;
+    }
+
+    /* Pillar Positioning (Optimized for Laptop) */
+    .pillar-1 {
+        top: 30%;
+        left: 12%;
+    }
+
+    .pillar-2 {
+        top: 15%;
+        right: 10%;
+    }
+
+    .pillar-3 {
+        bottom: -5%;
+    }
+
+    /* Master Plan */
+    .master-grid {
+        grid-template-columns: 1.2fr 1fr !important;
+        /* Visual balance */
+        gap: 2rem !important;
+        align-items: center;
+    }
+
+    /* Master Plan Title Adjustment */
+    .plan-content h2 {
+        font-size: 2.2rem !important;
+        /* Match global H2 */
+    }
+
+    .plan-content h2 span {
+        font-size: 1.8rem !important;
+        /* Sub-part of title */
+    }
+
+    .master-bg-wrapper {
+        height: 60vh;
+        /* Controlled height */
+    }
+
+    .master-bg-img {
+        object-fit: contain;
+    }
+
+    .badge-hectares {
+        width: 120px !important;
+        height: 120px !important;
+        right: 5% !important;
+        bottom: 5% !important;
+    }
+
+    .badge-hectares span:first-child {
+        font-size: 2.5rem !important;
+    }
+
+    /* Timeline */
+    .timeline-container {
+        max-width: 900px;
+        height: 800px;
+        /* Reduced vertical height */
+    }
+
+    .timeline-block {
+        width: 280px;
+        /* Compact blocks */
+    }
+
+    /* Participation */
+    .card-scene {
+        height: 340px;
+        /* Shorter cards */
+    }
+
+    .face-front .card-icon {
+        width: 100px;
+        height: 100px;
+    }
+
+    /* Team */
+    .team-grid {
+        gap: 1.5rem;
+    }
+
+    .member-image {
+        max-width: 100%;
+        height: auto;
+    }
+
+    /* CTA */
+    #dossier h2 {
+        font-size: 2.5rem !important;
+        /* Slightly larger for final impact, but < H1 */
+    }
+}
+
+/* ==========================================================================
+   5. TABLET (768-1023px)
+   Stacking begins, visual hierarchy maintained
+   ========================================================================== */
+
+@media (min-width: 768px) and (max-width: 1023px) {
+    .container {
+        max-width: 720px;
+        padding: 0 1.5rem;
+    }
+
+    .section-padding {
+        padding-top: 5rem;
+        padding-bottom: 5rem;
+    }
+
+    /* Hero */
+    #hero {
+        min-height: 85vh;
+    }
+
+    #hero h1 {
+        font-size: 2.5rem;
+        max-width: 600px;
+    }
+
+    #hero p {
+        font-size: 1.1rem;
+        max-width: 500px;
+    }
+
+    /* Manifesto */
+    #manifesto {
+        min-height: 80vh;
+    }
+
+    #manifesto .manifesto-content {
+        max-width: 550px;
+    }
+
+    #manifesto h2 {
+        font-size: 1.7rem;
+        margin-bottom: 1.25rem;
+    }
+
+    #manifesto .manifesto-content p {
+        font-size: 0.9rem;
+        line-height: 1.5;
+    }
+
+    .manifesto-img {
+        width: 90%;
+        height: 55%;
+        opacity: 0.18;
+        object-position: center bottom;
+    }
+
+    /* Location - Stacked layout */
+    #location {
+        height: auto;
+        min-height: auto;
+        padding-top: 5rem;
+        padding-bottom: 4rem;
+    }
+
+    #location>div:first-child {
+        position: relative;
+        top: auto;
+    }
+
+    #location h2 {
+        font-size: 1.8rem;
+    }
+
+    .parchment-wrapper {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .parchment-img {
+        width: 90vw;
+        max-width: 550px;
+    }
+
+    /* Tablet: pillars become vertical list below the map */
+    .pillars-overlay {
+        position: relative !important;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        margin-top: 2rem;
+        width: 100%;
+        max-width: 550px;
+    }
+
+    .pillar-box {
+        position: relative !important;
+        top: auto !important;
+        left: auto !important;
+        right: auto !important;
+        bottom: auto !important;
+        transform: none !important;
+        max-width: 100% !important;
+        width: 100% !important;
+        text-align: center !important;
+        opacity: 1;
+        padding: 1rem;
+    }
+
+    .pillar-box h4 {
+        font-size: 1rem;
+    }
+
+    .pillar-box p {
+        font-size: 0.9rem;
+    }
+
+    /* Master Plan - Stacked */
+    .master-grid {
+        grid-template-columns: 1fr !important;
+        gap: 2.5rem !important;
+    }
+
+    .plan-visual {
+        order: 1;
+    }
+
+    .plan-content {
+        order: 2;
+        padding-left: 0;
+        text-align: center;
+    }
+
+    .plan-content h2 {
+        font-size: 2.5rem;
+    }
+
+    .plan-content h2 span {
+        font-size: 1.8rem;
+    }
+
+    .plan-content>p {
+        margin-left: auto;
+        margin-right: auto;
+        max-width: 500px;
+    }
+
+    .master-visual-img {
+        transform: scale(1);
+        max-width: 100%;
+    }
+
+    .badge-hectares {
+        width: 130px !important;
+        height: 130px !important;
+        bottom: 8% !important;
+        right: 8% !important;
+    }
+
+    .badge-hectares span:first-child {
+        font-size: 2.5rem !important;
+    }
+
+    .accordion-stack {
+        max-width: 500px;
+        margin: 0 auto;
+    }
+
+    /* Timeline - Vertical Layout for Tablet */
+    .timeline-container {
+        height: auto;
+        min-height: auto;
+        max-width: 600px;
+    }
+
+    /* Hide canvas line on mobile/tablet - use vertical stack instead */
+    #timelineCanvas,
+    .timeline-path-svg {
+        display: none;
+    }
+
+    .timeline-block {
+        position: relative;
+        left: auto !important;
+        right: auto !important;
+        top: auto !important;
+        transform: none !important;
+        /* Reset block-center transform */
+        width: 100%;
+        margin-bottom: var(--space-l);
+    }
+
+    .timeline-content-packet {
+        flex-direction: row;
+        align-items: flex-start !important;
+        gap: var(--space-m);
+    }
+
+    .timeline-icon-box {
+        flex-shrink: 0;
+        width: clamp(70px, 15vw, 100px);
+        height: clamp(70px, 15vw, 100px);
+    }
+
+    .timeline-text {
+        text-align: left !important;
+    }
+
+    .timeline-text h3 {
+        font-size: var(--text-h4);
+    }
+
+    .timeline-text p {
+        font-size: var(--text-body);
+        max-width: 100%;
+    }
+
+    /* Participation - 2 columns then 1 */
+    .team-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+    }
+
+    .team-grid .card-scene:last-child {
+        grid-column: 1 / -1;
+        max-width: 350px;
+        margin: 0 auto;
+    }
+
+    .card-scene {
+        height: 350px;
+    }
+
+    .face-front .card-icon {
+        width: 110px;
+        height: 110px;
+    }
+
+    /* Team */
+    #team h2 {
+        font-size: 2rem;
+        margin-bottom: 3rem;
+    }
+
+    /* CTA */
+    #dossier h2 {
+        font-size: 2.2rem;
+    }
+
+    #dossier p {
+        font-size: 1.1rem;
+        max-width: 500px;
+    }
+}
+
+/* ==========================================================================
+   6. MOBILE (≤767px)
+   Clean stacking, premium hierarchy, touch-optimized
+   ========================================================================== */
+
+@media (max-width: 767px) {
+    .container {
+        padding: 0 1.25rem;
+    }
+
+    .section-padding {
+        padding-top: 4rem;
+        padding-bottom: 4rem;
+    }
+
+    /* Navigation */
+    nav {
+        padding: 1rem !important;
+    }
+
+    nav .logo {
+        font-size: 1.2rem !important;
+    }
+
+    nav .btn-primary {
+        padding: 0.6rem 1rem !important;
+        font-size: 0.7rem !important;
+    }
+
+    /* Hero */
+    #hero {
+        height: auto;
+        min-height: 100vh;
+        padding-top: 6rem;
+        padding-bottom: 4rem;
+    }
+
+    #hero h3 {
+        font-size: 0.75rem;
+        letter-spacing: 0.25em;
+        margin-bottom: 1rem;
+    }
+
+    #hero h1 {
+        font-size: 1.9rem;
+        max-width: 100%;
+        margin-bottom: 1.5rem;
+    }
+
+    #hero p {
+        font-size: 1rem;
+        max-width: 100%;
+        margin-bottom: 2rem;
+    }
+
+    .btn-primary {
+        padding: 1rem 2rem;
+        font-size: 0.85rem;
+    }
+
+    /* Manifesto */
+    #manifesto {
+        min-height: auto;
+        padding-top: 5rem;
+        padding-bottom: 5rem;
+    }
+
+    #manifesto .manifesto-content {
+        max-width: 100%;
+    }
+
+    #manifesto h2 {
+        font-size: 1.5rem;
+        margin-bottom: 1.25rem;
+        line-height: 1.3;
+    }
+
+    #manifesto .manifesto-content p {
+        font-size: 0.9rem;
+        line-height: 1.55;
+        margin-bottom: 1rem;
+    }
+
+    #manifesto .text-gold {
+        font-size: 1rem !important;
+        margin-top: 1.5rem !important;
+    }
+
+    .manifesto-img {
+        width: 100%;
+        height: 45%;
+        opacity: 0.12;
+        object-position: center bottom;
+    }
+
+    /* Location */
+    #location {
+        height: auto;
+        min-height: auto;
+        padding-top: 4rem;
+        padding-bottom: 3rem;
+    }
+
+    #location>div:first-child {
+        position: relative;
+        top: auto;
+        margin-bottom: 1.5rem;
+    }
+
+    #location h3 {
+        font-size: 0.8rem;
+    }
+
+    #location h2 {
+        font-size: 1.4rem;
+    }
+
+    .parchment-wrapper {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+    }
+
+    .parchment-img {
+        width: 100% !important;
+        max-width: 100%;
+    }
+
+    /* Mobile pillars - stacked below map */
+    .pillars-overlay {
+        position: relative !important;
+        display: flex !important;
+        flex-direction: column;
+        gap: 0.75rem;
+        margin-top: 1.5rem;
+        padding: 0;
+        width: 100%;
+    }
+
+    .pillar-box {
+        position: relative !important;
+        top: auto !important;
+        left: auto !important;
+        right: auto !important;
+        bottom: auto !important;
+        transform: none !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        text-align: center !important;
+        opacity: 1;
+        padding: 1rem;
+    }
+
+    .pillar-box h4 {
+        font-size: 0.95rem;
+    }
+
+    .pillar-box p {
+        font-size: 0.85rem;
+    }
+
+    /* Carousel */
+    .carousel-item {
+        width: 250px;
+        height: 160px;
+    }
+
+    /* Master Plan */
+    #master-plan {
+        min-height: auto;
+    }
+
+    .master-grid {
+        grid-template-columns: 1fr !important;
+        gap: 2rem !important;
+    }
+
+    .plan-visual {
+        order: 1;
+    }
+
+    .plan-content {
+        order: 2;
+        padding-left: 0 !important;
+        text-align: center;
+    }
+
+    .plan-content span:first-child {
+        border-left: none !important;
+        padding-left: 0 !important;
+        display: block;
+        margin-bottom: 0.5rem;
+    }
+
+    .plan-content h2 {
+        font-size: 2rem !important;
+        text-align: center;
+    }
+
+    .plan-content h2 span {
+        font-size: 1.5rem !important;
+    }
+
+    .plan-content>p {
+        font-size: 0.95rem;
+        text-align: center;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .master-visual-img {
+        transform: scale(1) !important;
+    }
+
+    .badge-hectares {
+        width: 100px !important;
+        height: 100px !important;
+        bottom: 5% !important;
+        right: 5% !important;
+    }
+
+    .badge-hectares span:first-child {
+        font-size: 2rem !important;
+    }
+
+    .badge-hectares span:last-child {
+        font-size: 0.6rem !important;
+    }
+
+    /* Accordion */
+    .accordion-stack {
+        border-top: none;
+    }
+
+    .accordion-header {
+        padding: 1.25rem 0;
+    }
+
+    .acc-num {
+        font-size: 0.8rem;
+        width: 30px;
+    }
+
+    .acc-title {
+        font-size: 0.95rem;
+    }
+
+    .acc-content {
+        padding: 0.75rem 0 1.5rem 2rem !important;
+    }
+
+    .acc-content p {
+        font-size: 0.9rem;
+    }
+
+    .plan-content .btn-outline {
+        width: 100%;
+        text-align: center;
+        padding: 1rem !important;
+    }
+
+    /* Timeline - Mobile Vertical Layout */
+    #progress {
+        padding-top: var(--section-pad-y);
+        padding-bottom: var(--section-pad-y);
+    }
+
+    .timeline-container {
+        height: auto;
+        min-height: auto;
+        padding: 0;
+    }
+
+    /* Hide canvas line on mobile */
+    #timelineCanvas,
+    .timeline-path-svg {
+        display: none;
+    }
+
+    .timeline-block {
+        position: relative;
+        left: auto !important;
+        right: auto !important;
+        top: auto !important;
+        transform: none !important;
+        width: 100%;
+        margin-bottom: var(--space-m);
+    }
+
+    .timeline-content-packet {
+        align-items: center !important;
+        text-align: center !important;
+    }
+
+    .timeline-icon-box {
+        width: clamp(60px, 18vw, 80px);
+        height: clamp(60px, 18vw, 80px);
+        background: var(--color-base-obsidian);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border: 1px solid rgba(197, 160, 101, 0.5);
+        box-shadow: inset 0 0 15px rgba(197, 160, 101, 0.05);
+    }
+
+    .timeline-text {
+        text-align: center !important;
+    }
+
+    .timeline-text h3 {
+        font-size: var(--text-h4);
+    }
+
+    .timeline-text p {
+        font-size: var(--text-body);
+        max-width: 100%;
+    }
+
+    /* Participation */
+    #participation h2 {
+        font-size: 1.6rem;
+        margin-bottom: 0.75rem;
+    }
+
+    #participation>.container>p {
+        font-size: 0.9rem;
+        margin-bottom: 2.5rem;
+    }
+
+    .team-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .card-scene {
+        height: 320px;
+        margin-bottom: 0;
+    }
+
+    .face-front .card-icon {
+        width: 100px;
+        height: 100px;
+        margin-bottom: 1.5rem;
+    }
+
+    .face-front h4 {
+        font-size: 1rem;
+    }
+
+    .face-back {
+        padding: 1.5rem;
+    }
+
+    .face-back p {
+        font-size: 0.85rem !important;
+    }
+
+    /* Team */
+    #team h2 {
+        font-size: 1.6rem;
+        margin-bottom: 2.5rem !important;
+    }
+
+    .team-member {
+        text-align: center;
+    }
+
+    .member-image {
+        max-width: 280px;
+        margin: 0 auto var(--space-s) auto;
+    }
+
+    #team h4 {
+        text-align: center;
+        font-size: 1.1rem;
+        margin-bottom: 0.25rem;
+    }
+
+    .team-member>p:first-of-type {
+        text-align: center;
+    }
+
+    .team-member>p.text-mist {
+        text-align: center;
+        font-size: 0.9rem;
+    }
+
+    #team .text-center h4 {
+        font-size: 1.1rem;
+    }
+
+    /* CTA */
+    #dossier {
+        min-height: auto;
+        padding-top: 5rem;
+        padding-bottom: 5rem;
+    }
+
+    #dossier h2 {
+        font-size: 1.7rem !important;
+        margin-bottom: 1.5rem;
+    }
+
+    #dossier>.container>p {
+        font-size: 1rem;
+        margin-bottom: 2rem;
+    }
+
+    #dossier .btn-primary {
+        width: 100%;
+        max-width: 300px;
+        font-size: 1rem !important;
+        padding: 1.25rem 2rem !important;
+    }
+}
+
+/* ==========================================================================
+   7. SPECIAL: HEIGHT-CONSTRAINED SCREENS (Laptop with small height)
+   ========================================================================== */
+
+@media (max-height: 750px) and (min-width: 768px) {
+    .section-padding {
+        padding-top: 3rem;
+        padding-bottom: 3rem;
+    }
+
+    #hero {
+        min-height: 100vh;
+    }
+
+    #hero h1 {
+        font-size: 2.2rem;
+        margin-bottom: 1rem;
+    }
+
+    #hero p {
+        font-size: 1rem;
+        margin-bottom: 1.5rem;
+    }
+
+    #manifesto {
+        min-height: 100vh;
+    }
+
+    #manifesto h2 {
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+    }
+
+    #manifesto .manifesto-content p {
+        font-size: 0.85rem;
+        margin-bottom: 0.75rem;
+    }
+
+    .manifesto-img {
+        height: 55%;
+        opacity: 0.2;
+    }
+}
+
+/* ==========================================================================
+   8. UTILITY OVERRIDES FOR INLINE STYLES
+   ========================================================================== */
+
+/* Force responsive behavior on inline-styled elements */
+@media (max-width: 767px) {
+    [style*="font-size: 3.5rem"] {
+        font-size: 2rem !important;
+    }
+
+    [style*="font-size: 2.5rem"] {
+        font-size: 1.5rem !important;
+    }
+
+    [style*="padding-left: 3rem"] {
+        padding-left: 0 !important;
+    }
+
+    [style*="gap: 4rem"] {
+        gap: 2rem !important;
+    }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+    [style*="font-size: 3.5rem"] {
+        font-size: 2.5rem !important;
+    }
+
+    [style*="font-size: 2.5rem"] {
+        font-size: 1.8rem !important;
+    }
+}
+
+/* --- CAROUSEL EDITORIAL STYLE RESPONSIVE --- */
+@media (max-width: 1024px) {
+    .carousel-card {
+        width: clamp(160px, 22vw, 260px);
+        /* Maintain aspect ratio, no fixed height */
+        aspect-ratio: 3 / 4;
+    }
+}
+
+@media (max-width: 768px) {
+
+    /* Mobile: Focused Swipeflow */
+    .integrated-carousel-wrapper {
+        height: 50vh;
+    }
+
+    .integrated-track {
+        gap: 1.5rem;
+    }
+
+    .carousel-card {
+        height: auto;
+        width: clamp(140px, 45vw, 220px);
+        /* Proportional height from aspect-ratio */
+        aspect-ratio: 3 / 4;
+    }
+
+    /* Always visible label on touch devices */
+    .card-overlay {
+        transform: translateY(0);
+        background: rgba(10, 10, 10, 0.85);
+        padding: 1rem;
+    }
+
+    .card-overlay span {
+        font-size: 0.85rem;
+    }
+}
